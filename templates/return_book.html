@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Return Book - LibraPro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #f0f0f0;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .return-btn {
+            background: #28a745;
+            color: white;
+        }
+
+        .return-btn:hover {
+            opacity: 0.85;
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Return Book</h1>
+
+    {% if transactions %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Due Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for transaction in transactions %}
+
+            <tr>
+
+                <td>
+                    {{ transaction.student_name }}
+                </td>
+
+                <td>
+                    {{ transaction.book_title }}
+                </td>
+
+                <td>
+                    {{ transaction.issue_date }}
+                </td>
+
+                <td>
+                    {{ transaction.due_date }}
+                </td>
+
+                <td>
+                    <button
+                        class="return-btn"
+                        onclick="returnBook({{ transaction.id }})">
+                        Return
+                    </button>
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="empty">
+            No books are currently issued.
+        </div>
+
+    {% endif %}
+
+    <a class="back" href="/admin">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+async function returnBook(transactionId) {
+
+    const confirmReturn = confirm(
+        "Are you sure you want to return this book?"
+    );
+
+    if (!confirmReturn) {
+        return;
+    }
+
+    const response = await fetch(
+        "/api/return/" + transactionId,
+        {
+            method: "POST"
+        }
+    );
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    if (result.success) {
+        location.reload();
+    }
+}
+
+</script>
+
+</body>
+</html>

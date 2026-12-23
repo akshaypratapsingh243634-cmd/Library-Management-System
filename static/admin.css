@@ -1,0 +1,353 @@
+/* =========================================
+   LibraPro - Admin Dashboard
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f6fa;
+    color: #2d3436;
+    padding: 35px;
+}
+
+
+/* =========================================
+   Main Heading
+========================================= */
+
+body>h1 {
+    color: #667eea;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+body>h2 {
+    font-size: 18px;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+body>p {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   Section Headings
+========================================= */
+
+h3 {
+    font-size: 20px;
+    color: #333;
+    margin: 30px 0 18px;
+}
+
+
+/* =========================================
+   Statistics Section
+========================================= */
+
+/* The four statistics divs */
+
+h3+div {
+    display: inline-block;
+    width: 23%;
+    min-width: 190px;
+
+    background: white;
+
+    padding: 22px;
+
+    margin-right: 1.5%;
+    margin-bottom: 20px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+
+    vertical-align: top;
+
+    transition: 0.25s ease;
+}
+
+h3+div:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+h3+div h4 {
+    color: #777;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+h3+div p {
+    color: #667eea;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Add Book Form
+========================================= */
+
+#addBookForm {
+    max-width: 600px;
+
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+#addBookForm input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 9px;
+
+    background: #f9fafc;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+#addBookForm input:focus {
+    background: white;
+
+    border-color: #667eea;
+
+    box-shadow:
+        0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+
+/* Remove unnecessary <br> spacing */
+
+#addBookForm br {
+    display: none;
+}
+
+
+/* Add Book Button */
+
+#addBookForm button {
+    width: 100%;
+
+    padding: 13px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: linear-gradient(135deg,
+            #667eea,
+            #764ba2);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+#addBookForm button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(102, 126, 234, 0.3);
+}
+
+
+/* =========================================
+   Book Message
+========================================= */
+
+#bookMessage {
+    margin-top: 12px;
+
+    color: #667eea;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   Book Management
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    border-radius: 15px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+table th {
+    background: #667eea;
+
+    color: white;
+
+    padding: 15px;
+
+    text-align: left;
+
+    font-size: 13px;
+}
+
+table td {
+    padding: 14px 15px;
+
+    border-bottom: 1px solid #eee;
+
+    font-size: 13px;
+
+    color: #555;
+}
+
+table tr:last-child td {
+    border-bottom: none;
+}
+
+table tbody tr:hover {
+    background: #f8f9ff;
+}
+
+
+/* =========================================
+   Navigation
+========================================= */
+
+body>a {
+    display: inline-block;
+
+    padding: 11px 17px;
+
+    margin: 5px 5px 5px 0;
+
+    background: white;
+
+    color: #667eea;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 3px 10px rgba(0, 0, 0, 0.05);
+
+    transition: 0.25s ease;
+}
+
+body>a:hover {
+    background: #667eea;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   Logout
+========================================= */
+
+body>a[href="/logout"] {
+    background: #fff0f0;
+
+    color: #d63031;
+}
+
+body>a[href="/logout"]:hover {
+    background: #d63031;
+
+    color: white;
+}
+
+
+/* =========================================
+   Responsive Design
+========================================= */
+
+@media (max-width: 1000px) {
+
+    h3+div {
+        width: 47%;
+
+        margin-right: 2%;
+    }
+
+    table {
+        display: block;
+
+        overflow-x: auto;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px;
+    }
+
+    body>h1 {
+        font-size: 25px;
+    }
+
+    h3+div {
+        width: 100%;
+
+        margin-right: 0;
+    }
+
+    #addBookForm {
+        padding: 20px;
+    }
+
+    body>a {
+        display: block;
+
+        text-align: center;
+
+        margin-bottom: 8px;
+    }
+}

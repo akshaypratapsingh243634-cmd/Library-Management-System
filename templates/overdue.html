@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Overdue Books - LibraPro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #f0f0f0;
+        }
+
+        .fine {
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        .back {
+            display: block;
+            margin-top: 25px;
+            text-align: center;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Overdue Books & Fine</h1>
+
+        {% if transactions %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Book</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Overdue Days</th>
+                    <th>Fine</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for transaction in transactions %}
+
+                <tr>
+
+                    <td>
+                        {{ transaction.student_name }}
+                    </td>
+
+                    <td>
+                        {{ transaction.book_title }}
+                    </td>
+
+                    <td>
+                        {{ transaction.issue_date }}
+                    </td>
+
+                    <td>
+                        {{ transaction.due_date }}
+                    </td>
+
+                    <td>
+                        {{ transaction.overdue_days }}
+                    </td>
+
+                    <td class="fine">
+                        ₹{{ transaction.fine }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="empty">
+            🎉 No overdue books!
+        </div>
+
+        {% endif %}
+
+        <a class="back" href="/admin">
+            ← Back to Admin Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

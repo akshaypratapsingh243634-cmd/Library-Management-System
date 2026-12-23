@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibraPro - My Profile</title>
+</head>
+
+<body>
+
+    <h1>LibraPro - My Profile</h1>
+
+    <h2>Student Profile</h2>
+
+    <p>
+        <strong>Name:</strong>
+        {{ student["name"] }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ student["email"] }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ student["phone"] }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ student["department"] }}
+    </p>
+
+    <hr>
+
+    <h3>Account Information</h3>
+
+    <p>
+        <strong>Username:</strong>
+        {{ user["username"] }}
+    </p>
+
+    <p>
+        <strong>Role:</strong>
+        {{ user["role"] }}
+    </p>
+
+    <br>
+
+    <a href="/student">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="/logout">Logout</a>
+
+</body>
+
+</html>

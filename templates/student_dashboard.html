@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibraPro - Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='student.css') }}">
+</head>
+
+<body>
+
+    <h1>LibraPro Student Dashboard</h1>
+
+    <h2>Welcome, {{ student["name"] }}!</h2>
+
+
+    <!-- Student Information -->
+
+    <h3>Student Information</h3>
+
+    <p>
+        <strong>Name:</strong>
+        {{ student["name"] }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ student["email"] }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ student["phone"] }}
+    </p>
+
+    <p>
+        <strong>Department:</strong>
+        {{ student["department"] }}
+    </p>
+
+
+    <!-- Browse Books -->
+
+    <h3>Browse Library Books</h3>
+
+    <input type="text" id="searchBook" placeholder="Search by title, author or category..." onkeyup="searchBooks()">
+
+    <br><br>
+
+
+    {% if books %}
+
+    <table border="1" cellpadding="10" id="booksTable">
+
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>ISBN</th>
+            <th>Available</th>
+            <th>Details</th>
+        </tr>
+
+
+        {% for book in books %}
+
+        <tr class="book-row">
+
+            <td>{{ book["title"] }}</td>
+
+            <td>{{ book["author"] }}</td>
+
+            <td>{{ book["category"] }}</td>
+
+            <td>{{ book["isbn"] }}</td>
+
+            <td>
+                {% if book["available"] > 0 %}
+                Available ({{ book["available"] }})
+                {% else %}
+                Not Available
+                {% endif %}
+            </td>
+            <td>
+                <a href="/book/{{ book['id'] }}">View Details</a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+
+    <p>No books available in the library.</p>
+
+    {% endif %}
+
+
+
+    <!-- Issued Books -->
+
+    <h3>My Issued Books</h3>
+
+
+    {% if issued_books %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+
+
+        {% for book in issued_books %}
+
+        <tr>
+
+            <td>{{ book["title"] }}</td>
+
+            <td>{{ book["author"] }}</td>
+
+            <td>{{ book["issue_date"] }}</td>
+
+            <td>{{ book["due_date"] }}</td>
+
+            <td>{{ book["status"] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+
+    <p>You have no books currently issued.</p>
+
+    {% endif %}
+
+
+
+    <!-- Borrowing History -->
+
+    <h3>Borrowing History</h3>
+
+
+    {% if history %}
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>Book</th>
+            <th>Author</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Fine</th>
+            <th>Status</th>
+        </tr>
+
+
+        {% for book in history %}
+
+        <tr>
+
+            <td>{{ book["title"] }}</td>
+
+            <td>{{ book["author"] }}</td>
+
+            <td>{{ book["issue_date"] }}</td>
+
+            <td>{{ book["due_date"] }}</td>
+
+            <td>{{ book["return_date"] }}</td>
+
+            <td>₹{{ book["fine"] }}</td>
+
+            <td>{{ book["status"] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+
+    {% else %}
+
+    <p>No borrowing history yet.</p>
+
+    {% endif %}
+
+
+
+    <!-- Navigation -->
+
+    <br>
+
+    <a href="/profile">My Profile</a>
+
+    <br><br>
+
+    <a href="/">Library Home</a>
+
+    <br><br>
+
+    <a href="/logout">Logout</a>
+
+
+
+    <!-- Search JavaScript -->
+
+    <script>
+
+        function searchBooks() {
+
+            let input = document.getElementById("searchBook");
+
+            let filter = input.value.toLowerCase();
+
+            let rows = document.getElementsByClassName("book-row");
+
+
+            for (let i = 0; i < rows.length; i++) {
+
+                let title = rows[i]
+                    .getElementsByTagName("td")[0]
+                    .textContent
+                    .toLowerCase();
+
+
+                let author = rows[i]
+                    .getElementsByTagName("td")[1]
+                    .textContent
+                    .toLowerCase();
+
+
+                let category = rows[i]
+                    .getElementsByTagName("td")[2]
+                    .textContent
+                    .toLowerCase();
+
+
+                if (
+                    title.includes(filter) ||
+                    author.includes(filter) ||
+                    category.includes(filter)
+                ) {
+
+                    rows[i].style.display = "";
+
+                } else {
+
+                    rows[i].style.display = "none";
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

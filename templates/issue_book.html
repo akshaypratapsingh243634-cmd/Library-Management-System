@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Issue Book - LibraPro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Issue Book</h1>
+
+    <form id="issueForm">
+
+        <label>Select Student</label>
+
+        <select id="student_id" required>
+            <option value="">-- Select Student --</option>
+
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.name }} - {{ student.email }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <label>Select Book</label>
+
+        <select id="book_id" required>
+            <option value="">-- Select Book --</option>
+
+            {% for book in books %}
+                <option value="{{ book.id }}">
+                    {{ book.title }} - Available: {{ book.available }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+
+        <label>Due Date</label>
+
+        <input type="date" id="due_date" required>
+
+
+        <button type="submit">
+            Issue Book
+        </button>
+
+    </form>
+
+    <a class="back" href="/admin">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+
+<script>
+
+document.getElementById("issueForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const student_id = document.getElementById("student_id").value;
+    const book_id = document.getElementById("book_id").value;
+    const due_date = document.getElementById("due_date").value;
+
+    const response = await fetch("/api/issue", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            student_id: student_id,
+            book_id: book_id,
+            due_date: due_date
+        })
+
+    });
+
+    const result = await response.json();
+
+    alert(result.message);
+
+    if (result.success) {
+        location.reload();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

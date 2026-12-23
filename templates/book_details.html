@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Details - LibraPro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Book Details</h1>
+
+    <h2>{{ book["title"] }}</h2>
+
+    <p>
+        <strong>Author:</strong>
+        {{ book["author"] }}
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        {{ book["category"] }}
+    </p>
+
+    <p>
+        <strong>ISBN:</strong>
+        {{ book["isbn"] }}
+    </p>
+
+    <p>
+        <strong>Total Quantity:</strong>
+        {{ book["quantity"] }}
+    </p>
+
+    <p>
+        <strong>Available Copies:</strong>
+        {{ book["available"] }}
+    </p>
+
+    <p>
+        <strong>Status:</strong>
+
+        {% if book["available"] > 0 %}
+        Available
+        {% else %}
+        Not Available
+        {% endif %}
+
+    </p>
+
+    <br>
+
+    <a href="/student">Back to Dashboard</a>
+
+</body>
+
+</html>
